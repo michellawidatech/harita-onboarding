@@ -125,8 +125,10 @@ export default function Register() {
                 </summary>
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {COMING_SOON.map((job) => (
-                    <li key={job.title}>
-                      <Chip tone="navy">{job.title}</Chip>
+                    <li key={`${job.title}-${job.dept}-${job.location}`}>
+                      <Chip tone="navy" title={`${job.dept} · ${job.location}`}>
+                        {job.title}
+                      </Chip>
                     </li>
                   ))}
                 </ul>

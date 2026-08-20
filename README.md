@@ -1,16 +1,25 @@
-# React + Vite
+# Harita Nickel — New Employee Onboarding & Quiz
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A demo onboarding portal for Harita Nickel new hires, built with **React + Vite + Tailwind CSS v4**.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **New Employee flow**: register with name + role → welcome page → onboarding material (company story, values, rules & safety, job responsibilities) → timed, role-tailored readiness quiz → results with correct-answer review and per-area KPIs → personalized learning path (resources, certifications, people to contact).
+- **HR view**: switchable from the header. Dashboard of all new hires with onboarding status, quiz score, KPI breakdown, and a timeline of actions taken.
+- **Roles**: top 5 open roles from careers.haritanickel.com are fully supported; the rest are listed as "coming soon".
+- Data is stored in the browser's `localStorage` (demo prototype — no backend).
 
-## React Compiler
+## Develop
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the Oxlint configuration
+## Build
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```bash
+npm run build
+```
+
+Outputs a static site in `dist/` — deployable to Vercel, Netlify, or GitHub Pages as-is (routing uses hash URLs, so no rewrite rules are needed).

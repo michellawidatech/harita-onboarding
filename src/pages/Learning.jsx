@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Navigate } from "react-router-dom";
 import { useApp } from "../context/AppContext";
 import { CATEGORIES, KPI_TARGET } from "../data/quizzes";
@@ -10,11 +10,13 @@ import { Card, Chip } from "../components/ui";
 
 export default function Learning() {
   const { currentEmployee, updateEmployee, logAction } = useApp();
+  const visitLoggedRef = useRef(false);
 
   useEffect(() => {
-    if (!currentEmployee) return;
+    if (!currentEmployee || visitLoggedRef.current) return;
     const visited = currentEmployee.actions.some((a) => a.type === "learning_visited");
     if (!visited) {
+      visitLoggedRef.current = true;
       logAction(currentEmployee.id, "learning_visited", "Opened the learning path");
     }
   }, [currentEmployee, logAction]);

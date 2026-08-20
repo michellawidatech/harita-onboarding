@@ -128,11 +128,7 @@ function StorySection() {
         <h2 className="font-extrabold text-gold-300">Vision</h2>
         <p className="mt-1 text-sm font-medium text-white/85">{COMPANY.vision}</p>
         <h2 className="mt-4 font-extrabold text-gold-300">Mission</h2>
-        <ul className="mt-1 list-disc space-y-1 pl-5 text-sm font-medium text-white/85">
-          {COMPANY.mission.map((m) => (
-            <li key={m.slice(0, 32)}>{m}</li>
-          ))}
-        </ul>
+        <p className="mt-1 text-sm font-medium text-white/85">{COMPANY.mission}</p>
       </Card>
     </div>
   );
